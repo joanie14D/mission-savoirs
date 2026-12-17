@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission savoirs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#14172b;--soft:#f1f4ff;--line:#dfe4f5;--bp:#1d4fa8;--bp2:#163d86;--sun:#ffd23f;--coral:#ff6b4a;--ok:#14a05a;--okbg:#e3f7ec;--nobg:#ffe9e3;--s1:#0f6fc6;--s2:#d23b1d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 18px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
+.band{padding:44px max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;color:#fff;padding-bottom:64px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,290px);gap:16px;align-items:center}
+.hero h1{font-size:52px}
+.hero p{margin:6px 0 0;font-size:18px}
+.count{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 16px 6px 8px;font:800 26px "Baloo 2",sans-serif;margin-top:12px}
+.count svg{width:34px;height:34px}
+.parts{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;max-width:340px}
+.parts span{width:26px;height:10px;border-radius:5px;background:rgba(255,255,255,.25)}
+.parts span.on{background:var(--sun)}
+#robot{width:100%;height:auto;max-height:330px;display:block}
+.off *{fill:none!important;stroke:rgba(255,255,255,.55)!important;stroke-width:2!important;stroke-dasharray:5 5}
+.nx *{stroke:var(--sun)!important}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:-40px;position:relative}
+.go>div{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--sun);color:#1b1a10;border-radius:24px;padding:18px 22px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.go>div+div{background:#7fe0d0}
+.go h2{font-size:27px}.go p{margin:2px 0 0;font-size:16px}
+.big{background:var(--coral);color:#fff;font:800 22px "Baloo 2",sans-serif;padding:12px 26px;min-height:56px;box-shadow:0 5px 0 #c4442a}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c4442a}
+.big:disabled{opacity:.5}
+.subj h2{font-size:30px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+.subj h2 i{width:14px;height:32px;border-radius:7px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.tile{display:grid;gap:4px;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:20px;padding:14px 18px;font-weight:400}
+.tile:hover{border-color:var(--c)}
+.tile b{font:800 22px "Baloo 2",sans-serif}
+.tile small{font-size:15px;opacity:.8}
+.pips{display:flex;gap:5px;align-items:center;font-size:14px}
+.pips span{width:26px;height:9px;border-radius:5px;background:var(--line)}
+.pips span.on{background:var(--c)}
+.pips em{font-style:normal;margin-left:6px;opacity:.8}
+details{margin-top:36px;border-top:2px solid var(--line);padding-top:14px}
+summary{font:800 24px "Baloo 2",sans-serif;cursor:pointer;min-height:44px}
+details h3{font-size:21px;margin:22px 0 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;opacity:.75;font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--line);min-width:60px}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--ok)}
+.wpm{display:grid;gap:6px;max-width:640px}
+.wpm div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:15px}
+.wpm i{display:block;height:18px;border-radius:6px;background:var(--bp)}
+.set{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+.set input[type=text],textarea{font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);min-height:48px}
+textarea{width:100%;min-height:80px;font-size:14px}
+.set label{display:flex;gap:8px;align-items:center}
+.set input[type=checkbox]{width:24px;height:24px}
+.ghost{background:var(--soft);border:2px solid var(--line)}
+.note{font-size:15px;opacity:.85;max-width:70ch}
+/* play */
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--bp);color:#fff;padding:10px max(4vw,16px);padding-top:max(10px,env(safe-area-inset-top))}
+.top button{background:rgba(255,255,255,.16);color:#fff}
+.dots{display:flex;gap:8px}
+.dots span{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots span.ok{background:var(--sun)}.dots span.no{background:#fff}.dots span.cur{outline:3px solid #fff;outline-offset:2px}
+.card{width:100%;max-width:760px;margin:0 auto;padding:22px 16px 48px;display:grid;gap:16px}
+.kind{margin:0;font-weight:700;opacity:.7}
+.q{font:800 48px/1.2 "Baloo 2",sans-serif;text-align:center;overflow-wrap:break-word}
+.q.txt{font:700 28px/1.45 Andika,sans-serif;text-align:left}
+.q mark{background:var(--sun);color:#1b1a10;border-radius:8px;padding:0 6px}
+.q .blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--coral);text-align:center}
+.prob{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:14px 18px;font-size:23px;line-height:1.5}
+.plan{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.plan li{background:var(--okbg);border-radius:12px;padding:6px 12px;font-size:16px}
+.plan li b{color:var(--ok)}
+.ask{font:800 28px/1.2 "Baloo 2",sans-serif;margin:0}
+.listen{justify-self:center;background:var(--soft);border:2px solid var(--line);display:none;align-items:center;gap:8px}
+.tts .listen{display:inline-flex}
+.listen svg{width:24px;height:24px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.choices.w{grid-template-columns:1fr}
+.choices button{background:var(--soft);border:3px solid var(--line);font-size:24px;min-height:66px}
+.choices.w button{font-size:21px}
+.choices button.no{background:var(--nobg);border-color:var(--coral);text-decoration:line-through;opacity:.7}
+.choices button.yes{background:var(--okbg);border-color:var(--ok)}
+.screen{font:800 44px "Baloo 2",sans-serif;text-align:center;background:var(--soft);border:3px solid var(--line);border-radius:18px;min-height:76px;padding:6px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;width:100%;margin:0 auto}
+.pad button{font:800 30px "Baloo 2",sans-serif;min-height:64px;background:var(--soft);border:2px solid var(--line)}
+.pad button.v{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pad.p5{grid-template-columns:repeat(5,1fr);max-width:560px}
+.dict{display:flex;gap:10px;flex-wrap:wrap}
+.dict input{flex:1 1 220px;font-size:26px;padding:10px 14px;border-radius:16px;border:3px solid var(--line);background:var(--bg);min-height:64px}
+.fb{border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--nobg)}
+.fb p{margin:0}.fb strong{font:800 25px/1.2 "Baloo 2",sans-serif}
+.fb button{justify-self:start}
+.flash{font:800 84px/1.1 Andika,sans-serif;text-align:center;padding:40px 0;letter-spacing:.02em}
+.text{font:400 26px/2.05 Andika,sans-serif;background:var(--soft);border-radius:18px;padding:16px 20px;word-spacing:.18em}
+.text.mini{font-size:17px;line-height:1.7;max-height:200px;overflow:auto}
+.y0{color:var(--s1)}.y1{color:var(--s2)}
+.text h3{font-size:26px;margin-bottom:6px;color:var(--ink)}
+/* pose */
+.pose{display:grid;justify-content:center;gap:4px;font:800 52px/1 "Baloo 2",sans-serif;margin:4px auto}
+.pose div{width:64px;height:68px;display:flex;align-items:center;justify-content:center;position:relative}
+.pose .c{height:40px;font-size:.55em;color:var(--coral)}
+.pose .c.e,.pose .r.e{border:2px dashed var(--line);border-radius:10px}
+.pose .r{background:var(--soft);border-radius:12px}
+.pose .act{outline:4px solid var(--coral);outline-offset:-2px;border-radius:12px;background:#fff3d6}
+.pose .err{color:var(--coral);text-decoration:line-through}
+.pose .ln{height:4px;background:var(--ink);border-radius:2px;width:auto}
+.pose sup{position:absolute;left:2px;top:4px;font-size:.4em;color:var(--coral)}
+.hintline{font-size:19px;background:var(--soft);border-radius:14px;padding:10px 14px;margin:0}
+.end{max-width:640px;margin:0 auto;text-align:center;display:grid;gap:16px;justify-items:center}
+.end h1{font-size:52px}
+.starrow{display:flex;gap:8px;justify-content:center}
+.starrow svg{width:64px;height:auto}
+.pause{background:var(--bg);color:var(--ink);border-radius:20px;padding:14px 18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btns>*,.set>*,.dots>*,.pips>*,.parts>*,.dict>*,.go>div>*{margin:4px}
+@media (orientation:landscape) and (min-width:900px){.card.wide{max-width:1100px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.card.wide>.full{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}}.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}}
+</style>
+</head>
+<body>
+<main id="app"><div class="band hero"><div class="wrap"><h1>Mission savoirs</h1><p>Chargement…</p></div></div></main>
+<script>{
+  let genFlash2 = function(l) {
+    const s = pick(FLASH[l]);
+    return { type: "flash", ph: "ready", w: s[0], choices: shuffle(s), ans: s[0], ms: FMS[l], noListen: 1, tip: "Regarde bien le d\xE9but ET la fin du mot. Tu peux le relire dans ta t\xEAte." };
+  }, syl2 = function(x) {
+    let k = 0;
+    return x.split(" ").map((w) => /[A-Za-zÀ-ÿ]/.test(w) && S.syl !== false ? w.split("\xB7").map((s) => '<span class="y'.concat(k++ % 2, '">').concat(esc(s), "</span>")).join("") : esc(w.replace(/·/g, ""))).join(" ");
+  }, genAdd2 = function(l) {
+    let a, b;
+    if (l == 1) {
+      a = R(15, 68);
+      b = R(12, 99 - a);
+    } else if (l == 2) {
+      a = R(105, 689);
+      b = R(106, 999 - a);
+    } else {
+      a = R(1050, 6899);
+      b = R(506, 9999 - a);
+    }
+    return { type: "num", text: "".concat(fmt(a), " + ").concat(fmt(b)), say: "".concat(a, " plus ").concat(b), ans: a + b, tip: "Commence par les unit\xE9s, puis les dizaines. Si \xE7a d\xE9passe 9, pense \xE0 la retenue." };
+  }, genSub2 = function(l) {
+    let a, b;
+    if (l == 1) {
+      a = R(32, 99);
+      b = R(11, a - 6);
+    } else if (l == 2) {
+      a = R(210, 999);
+      b = R(102, a - 25);
+    } else {
+      a = R(2100, 9999);
+      b = R(1005, a - 150);
+    }
+    return { type: "num", text: "".concat(fmt(a), " \u2212 ").concat(fmt(b)), say: "".concat(a, " moins ").concat(b), ans: a - b, tip: "V\xE9rifie avec une addition : le r\xE9sultat + " + fmt(b) + " doit donner " + fmt(a) + "." };
+  }, genTab2 = function(l) {
+    let t, n;
+    if (l == 1) {
+      t = pick([2, 3, 4, 5, 10]);
+      n = R(1, 10);
+    } else {
+      t = R(l == 2 ? 6 : 2, 9);
+      n = R(2, 10);
+    }
+    const tb = "Table de ".concat(t, " : ").concat(Array.from({ length: 10 }, (_, i) => t * (i + 1)).join(", "), ".");
+    if (l == 3 && Math.random() < 0.5) return { type: "num", text: "".concat(t, " \xD7 ? = ").concat(t * n), say: "".concat(t, " fois combien \xE9gale ").concat(t * n, " ?"), ans: n, tip: tb };
+    return { type: "num", text: "".concat(t, " \xD7 ").concat(n), say: "".concat(t, " fois ").concat(n), ans: t * n, tip: tb };
+  }, genComp2 = function(l) {
+    let a, t;
+    if (l == 1) {
+      t = pick([10, 20]);
+      a = R(1, t - 1);
+    } else if (l == 2) {
+      t = 100;
+      a = R(11, 89);
+    } else {
+      t = 1e3;
+      a = R(1, 99) * 10;
+    }
+    return { type: "num", text: "".concat(fmt(a), " + ? = ").concat(fmt(t)), say: "".concat(a, " plus combien \xE9gale ").concat(t, " ?"), ans: t - a, tip: t == 100 ? "Compl\xE8te d\u2019abord jusqu\u2019\xE0 la dizaine suivante, puis jusqu\u2019\xE0 100." : t == 1e3 ? "Compl\xE8te jusqu\u2019\xE0 la centaine suivante, puis jusqu\u2019\xE0 1 000." : "Les amis de 10 : 1+9, 2+8, 3+7, 4+6, 5+5." };
+  }, genCmp2 = function(l) {
+    const m = l == 1 ? 999 : l == 2 ? 9999 : 99999;
+    let a = R(m / 10 | 0, m), b;
+    const r = Math.random();
+    if (r < 0.15) b = a;
+    else if (r < 0.55) {
+      const s = String(a).split("");
+      const i = R(1, s.length - 1);
+      s[i] = String((+s[i] + R(1, 8)) % 10);
+      b = +s.join("");
+    } else b = R(m / 10 | 0, m);
+    if (r >= 0.15 && b == a) b = a + 1;
+    const ans = a < b ? "<" : a > b ? ">" : "=";
+    return { type: "choice", text: "".concat(fmt(a), "  ?  ").concat(fmt(b)), say: "Compare ".concat(a, " et ").concat(b), choices: ["<", "=", ">"], ans, tip: "Compare d\u2019abord le nombre de chiffres. S\u2019ils en ont autant, compare chiffre par chiffre en partant de la gauche. Le bec ouvert (< ou >) est du c\xF4t\xE9 du plus grand." };
+  }, genPose2 = function(l) {
+    let op, a, b;
+    const r = Math.random();
+    if (l == 1) {
+      op = r < 0.55 ? "+" : "\u2212";
+      if (op == "+") {
+        do {
+          a = R(15, 79);
+          b = R(12, 99 - a);
+        } while (a % 10 + b % 10 < 10 && Math.random() < 0.75);
+      } else {
+        do {
+          a = R(30, 99);
+          b = R(11, a - 10);
+        } while (a % 10 >= b % 10 && Math.random() < 0.75);
+      }
+    } else if (l == 2) {
+      op = r < 0.5 ? "+" : "\u2212";
+      if (op == "+") {
+        a = R(105, 699);
+        b = R(105, 999 - a);
+      } else {
+        a = R(300, 999);
+        b = R(102, a - 100);
+      }
+    } else {
+      op = r < 0.35 ? "+" : r < 0.7 ? "\u2212" : "\xD7";
+      if (op == "+") {
+        a = R(1050, 6999);
+        b = R(1050, 9999 - a);
+      } else if (op == "\u2212") {
+        a = R(3e3, 9999);
+        b = R(1005, a - 1e3);
+      } else {
+        a = R(102, 899);
+        b = R(3, 9);
+      }
+    }
+    const da = String(a).split("").reverse().map(Number), db = String(b).split("").reverse().map(Number), st = [];
+    let c = 0;
+    const bor = [];
+    if (op == "+") {
+      const n = Math.max(da.length, db.length);
+      for (let i = 0; i < n; i++) {
+        const x = da[i], y = db[i], s = (x || 0) + (y || 0) + c, t = [x, y].filter((v) => v != null);
+        const h = "".concat(COL[i][0].toUpperCase() + COL[i].slice(1), " : ").concat(t.join(" + ")).concat(c ? " + " + c + " de retenue" : "", " = ").concat(s, ".") + (s > 9 ? " J\u2019\xE9cris ".concat(s % 10, " et je retiens ").concat(s / 10 | 0, ".") : " J\u2019\xE9cris ".concat(s, "."));
+        st.push({ k: "r", col: i, v: s % 10, h, p: "Colonne des ".concat(COL[i], " : combien font ").concat(t.join(" + ")).concat(c ? " + " + c + " (retenue)" : "", " ?") });
+        c = s / 10 | 0;
+        if (c && i + 1 < n) st.push({ k: "c", col: i + 1, v: c, h: "J\u2019\xE9cris la retenue ".concat(c, " en haut, au-dessus de la colonne des ").concat(COL[i + 1], "."), p: "\xC9cris la retenue en haut de la colonne suivante." });
+      }
+      if (c) st.push({ k: "r", col: n, v: c, h: "Il reste la retenue ".concat(c, " : je l\u2019\xE9cris tout \xE0 gauche."), p: "Il reste une retenue : \xE9cris-la tout \xE0 gauche." });
+    } else if (op == "\u2212") {
+      for (let i = 0; i < da.length; i++) {
+        const top = da[i], y = db[i], bot = (y || 0) + c;
+        let v, nc;
+        if (top >= bot) {
+          v = top - bot;
+          nc = 0;
+        } else {
+          v = top + 10 - bot;
+          nc = 1;
+        }
+        const h = nc ? "".concat(COL[i][0].toUpperCase() + COL[i].slice(1), " : ").concat(top, " \u2212 ").concat(bot, ", c\u2019est impossible ! J\u2019ajoute 10 en haut : ").concat(top + 10, " \u2212 ").concat(bot, " = ").concat(v, ". Je retiens 1 en bas, dans la colonne suivante.") : "".concat(COL[i][0].toUpperCase() + COL[i].slice(1), " : ").concat(top, " \u2212 ").concat(bot, " = ").concat(v, ".");
+        st.push({ k: "r", col: i, v, h, p: "Colonne des ".concat(COL[i], " : ").concat(top, " \u2212 ").concat(bot).concat(c ? " (avec la retenue)" : "", ", combien ?") });
+        bor[i] = nc;
+        c = nc;
+        if (c && i + 1 < da.length) st.push({ k: "c", col: i + 1, v: 1, h: "J\u2019\xE9cris la retenue 1 en bas, sous la colonne des ".concat(COL[i + 1], "."), p: "\xC9cris la retenue en bas, dans la colonne suivante." });
+      }
+    } else {
+      for (let i = 0; i < da.length; i++) {
+        const p = da[i] * b + c;
+        const h = "".concat(da[i], " \xD7 ").concat(b).concat(c ? " + " + c + " de retenue" : "", " = ").concat(p, ".") + (p > 9 ? " J\u2019\xE9cris ".concat(p % 10, " et je retiens ").concat(p / 10 | 0, ".") : " J\u2019\xE9cris ".concat(p, "."));
+        st.push({ k: "r", col: i, v: p % 10, h, p: "Colonne des ".concat(COL[i], " : combien font ").concat(da[i], " \xD7 ").concat(b).concat(c ? " + " + c + " (retenue)" : "", " ?") });
+        c = p / 10 | 0;
+        if (c && i + 1 < da.length) st.push({ k: "c", col: i + 1, v: c, h: "J\u2019\xE9cris la retenue ".concat(c, " en haut de la colonne des ").concat(COL[i + 1], "."), p: "\xC9cris la retenue en haut de la colonne suivante." });
+      }
+      if (c) st.push({ k: "r", col: da.length, v: c, h: "Il reste la retenue ".concat(c, " : je l\u2019\xE9cris tout \xE0 gauche."), p: "Il reste une retenue : \xE9cris-la tout \xE0 gauche." });
+    }
+    const res = op == "+" ? a + b : op == "\u2212" ? a - b : a * b;
+    return { type: "pose", op, a, b, res, st, p: 0, cells: {}, bor, bad: 0, guide: l == 1, noListen: 1, say: "" };
+  }, genProb2 = function(l) {
+    const [p, il] = pick(KIDS);
+    const Il = il[0].toUpperCase() + il.slice(1);
+    let t, a, b, n;
+    const T1 = [
+      () => {
+        a = R(12, 48);
+        b = R(11, 39);
+        return ["".concat(p, " a ").concat(a, " cartes Pok\xE9mon. \xC0 la r\xE9cr\xE9, ").concat(il, " en gagne ").concat(b, ". Combien de cartes a-t-").concat(il, " maintenant ?"), a + b];
+      },
+      () => {
+        a = R(30, 60);
+        b = R(8, a - 10);
+        return ["Dans un bus, il y a ".concat(a, " passagers. ").concat(b, " passagers descendent. Combien en reste-t-il ?"), a - b];
+      },
+      () => {
+        a = R(15, 45);
+        b = R(12, 40);
+        return ["Un robot trie ".concat(a, " vis le matin et ").concat(b, " vis l\u2019apr\xE8s-midi. Combien de vis a-t-il tri\xE9es en tout ?"), a + b];
+      },
+      () => {
+        a = R(40, 90);
+        b = R(11, a - 15);
+        return ["".concat(p, " lit un livre de ").concat(a, " pages. ").concat(Il, " a d\xE9j\xE0 lu ").concat(b, " pages. Combien de pages reste-t-il \xE0 lire ?"), a - b];
+      }
+    ];
+    const T2 = [
+      () => {
+        t = pick([4, 6, 8]);
+        n = R(2, 7);
+        return ["Un robot-araign\xE9e a ".concat(t, " pattes. Combien de pattes pour ").concat(n, " robots ?"), t * n];
+      },
+      () => {
+        t = R(3, 9);
+        n = R(3, 8);
+        return ["".concat(n, " enfants ont chacun ").concat(t, " cartes. Combien de cartes en tout ?"), t * n];
+      },
+      () => {
+        t = R(2, 9);
+        n = R(2, 5);
+        return ["On partage ".concat(t * n, " bonbons entre ").concat(n, " enfants, de fa\xE7on \xE9gale. Combien de bonbons chaque enfant re\xE7oit-il ?"), t];
+      }
+    ];
+    const T3 = [
+      () => {
+        t = R(3, 9);
+        n = R(2, 4);
+        a = t * n + R(5, 30);
+        return ["".concat(p, " a ").concat(a, " \u20AC. ").concat(Il, " ach\xE8te ").concat(n, " livres \xE0 ").concat(t, " \u20AC chacun. Combien d\u2019argent lui reste-t-il ?"), a - t * n];
+      },
+      () => {
+        t = R(6, 12);
+        n = R(3, 6);
+        b = R(3, t * n - 5);
+        return ["Un fermier a ".concat(n, " paniers de ").concat(t, " pommes. Il en vend ").concat(b, ". Combien de pommes lui reste-t-il ?"), t * n - b];
+      }
+    ];
+    const [text, ans] = pick(l == 1 ? T1 : l == 2 ? T2 : T3)();
+    return { type: "num", txt: 1, text, say: text, ans, tip: "Relis lentement. On ajoute, on enl\xE8ve, ou on r\xE9p\xE8te plusieurs fois la m\xEAme chose ? Tu peux faire un petit dessin." };
+  }, genMeth2 = function(l) {
+    const [p, il] = pick(KIDS);
+    const Il = il[0].toUpperCase() + il.slice(1);
+    let a, b, n, t;
+    const T1 = [
+      () => {
+        a = R(12, 45);
+        b = R(11, 30);
+        return { text: "".concat(p, " a ").concat(a, " cartes Pok\xE9mon. Pour son anniversaire, ").concat(il, " en re\xE7oit ").concat(b, "."), asks: ["Combien de cartes ".concat(p, " a-t-").concat(il, " maintenant ?"), "Combien de cartes ".concat(p, " re\xE7oit-").concat(il, " ?"), "Quel \xE2ge a ".concat(p, " ?")], parts: [{ x: a, o: "+", y: b }], S: (v) => "".concat(p, " a maintenant ").concat(v, " cartes.") };
+      },
+      () => {
+        a = R(40, 90);
+        b = R(12, a - 10);
+        return { text: "Dans une bo\xEEte, il y a ".concat(a, " pi\xE8ces de construction. ").concat(p, " en utilise ").concat(b, " pour fabriquer un robot."), asks: ["Combien de pi\xE8ces reste-t-il dans la bo\xEEte ?", "Combien de pi\xE8ces ".concat(p, " utilise-t-").concat(il, " ?"), "Combien de robots ".concat(p, " fabrique-t-").concat(il, " ?")], parts: [{ x: a, o: "\u2212", y: b }], S: (v) => "Il reste ".concat(v, " pi\xE8ces dans la bo\xEEte.") };
+      },
+      () => {
+        a = R(15, 48);
+        b = R(15, 45);
+        return { text: "Dans un jeu vid\xE9o, ".concat(p, " gagne ").concat(a, " points au premier niveau et ").concat(b, " points au deuxi\xE8me niveau."), asks: ["Combien de points ".concat(p, " gagne-t-").concat(il, " en tout ?"), "Combien y a-t-il de niveaux dans le jeu ?", "Combien de points ".concat(p, " perd-").concat(il, " ?")], parts: [{ x: a, o: "+", y: b }], S: (v) => "".concat(p, " gagne ").concat(v, " points en tout.") };
+      },
+      () => {
+        a = R(50, 99);
+        b = R(15, a - 10);
+        return { text: "Un robot doit parcourir ".concat(a, " m\xE8tres pour sortir du labyrinthe. Il a d\xE9j\xE0 roul\xE9 ").concat(b, " m\xE8tres."), asks: ["Combien de m\xE8tres lui reste-t-il \xE0 parcourir ?", "Combien de temps met le robot ?", "Combien de m\xE8tres a-t-il d\xE9j\xE0 roul\xE9 ?"], parts: [{ x: a, o: "\u2212", y: b }], S: (v) => "Il reste ".concat(v, " m\xE8tres \xE0 parcourir.") };
+      }
+    ];
+    const T2 = [
+      () => {
+        n = pick([4, 6, 8]);
+        t = R(3, 9);
+        return { text: "".concat(p, " construit ").concat(t, " robots-araign\xE9es. Chaque robot a ").concat(n, " pattes."), asks: ["Combien de pattes faut-il en tout ?", "Combien de robots ".concat(p, " construit-").concat(il, " ?"), "Combien de pattes a un seul robot ?"], parts: [{ x: t, o: "\xD7", y: n }], S: (v) => "Il faut ".concat(v, " pattes en tout.") };
+      },
+      () => {
+        n = R(3, 6);
+        t = R(4, 9);
+        return { text: "".concat(p, " range ").concat(t * n, " cartes dans ").concat(n, " pages de son classeur. ").concat(Il, " met le m\xEAme nombre de cartes sur chaque page."), asks: ["Combien de cartes y a-t-il sur chaque page ?", "Combien de pages y a-t-il ?", "Combien de cartes ".concat(p, " ach\xE8te-t-").concat(il, " ?")], parts: [{ x: t * n, o: "\xF7", y: n }], S: (v) => "Il y a ".concat(v, " cartes sur chaque page.") };
+      },
+      () => {
+        t = R(3, 9);
+        n = R(4, 9);
+        return { text: "Dans un jeu, chaque niveau rapporte ".concat(t, " \xE9toiles. ").concat(p, " termine ").concat(n, " niveaux."), asks: ["Combien d\u2019\xE9toiles ".concat(p, " gagne-t-").concat(il, " ?"), "Combien de niveaux y a-t-il dans le jeu ?", "Combien d\u2019\xE9toiles rapporte un seul niveau ?"], parts: [{ x: n, o: "\xD7", y: t }], S: (v) => "".concat(p, " gagne ").concat(v, " \xE9toiles.") };
+      },
+      () => {
+        a = R(60, 120);
+        b = R(15, a - 20);
+        return { text: "La batterie d\u2019un robot dure ".concat(a, " minutes. Le robot a d\xE9j\xE0 fonctionn\xE9 ").concat(b, " minutes."), asks: ["Combien de minutes la batterie peut-elle encore durer ?", "Combien de temps dure une batterie neuve ?", "Combien de robots y a-t-il ?"], parts: [{ x: a, o: "\u2212", y: b }], S: (v) => "La batterie peut encore durer ".concat(v, " minutes.") };
+      },
+      () => {
+        n = R(2, 5);
+        t = R(3, 9);
+        return { text: "".concat(p, " partage ").concat(t * n, " bonbons entre ").concat(n, " amis, de fa\xE7on \xE9gale."), asks: ["Combien de bonbons chaque ami re\xE7oit-il ?", "Combien d\u2019amis y a-t-il ?", "Combien de bonbons ".concat(p, " mange-t-").concat(il, " ?")], parts: [{ x: t * n, o: "\xF7", y: n }], S: (v) => "Chaque ami re\xE7oit ".concat(v, " bonbons.") };
+      }
+    ];
+    const T3 = [
+      () => {
+        t = R(3, 8);
+        n = R(2, 4);
+        a = t * n + R(5, 25);
+        return {
+          text: "".concat(p, " a ").concat(a, " \u20AC. ").concat(Il, " ach\xE8te ").concat(n, " paquets de cartes Pok\xE9mon \xE0 ").concat(t, " \u20AC chacun."),
+          asks: ["Combien d\u2019argent lui reste-t-il ?", "Combien co\xFBte un paquet ?", "Combien de paquets ".concat(p, " ach\xE8te-t-").concat(il, " ?")],
+          parts: [{ x: n, o: "\xD7", y: t, lab: "Le prix des paquets : ".concat(n, " \xD7 ").concat(t), w: ["".concat(a, " + ").concat(n), "".concat(a, " \u2212 ").concat(t)] }, { x: a, o: "\u2212", y: "r", lab: "Ce qui reste : ".concat(a, " \u2212 le prix des paquets"), w: ["".concat(a, " + le prix des paquets"), "Le prix des paquets \u2212 ".concat(n)] }],
+          S: (v) => "Il lui reste ".concat(v, " \u20AC.")
+        };
+      },
+      () => {
+        n = R(2, 4);
+        t = R(8, 15);
+        b = R(10, 25);
+        return {
+          text: "Pour son robot, ".concat(p, " ach\xE8te ").concat(n, " moteurs \xE0 ").concat(t, " \u20AC chacun et une t\xE9l\xE9commande \xE0 ").concat(b, " \u20AC."),
+          asks: ["Combien ".concat(p, " paie-t-").concat(il, " en tout ?"), "Combien co\xFBte un moteur ?", "Combien de moteurs ".concat(p, " ach\xE8te-t-").concat(il, " ?")],
+          parts: [{ x: n, o: "\xD7", y: t, lab: "Le prix des moteurs : ".concat(n, " \xD7 ").concat(t), w: ["".concat(n, " + ").concat(t), "".concat(t, " + ").concat(b)] }, { x: "r", o: "+", y: b, lab: "Le total : le prix des moteurs + ".concat(b), w: ["Le prix des moteurs \u2212 ".concat(b), "".concat(b, " \xD7 ").concat(n)] }],
+          S: (v) => "".concat(p, " paie ").concat(v, " \u20AC en tout.")
+        };
+      },
+      () => {
+        n = R(3, 6);
+        t = R(6, 12);
+        b = R(5, n * t - 5);
+        return {
+          text: "Une bo\xEEte contient ".concat(n, " sachets de ").concat(t, " vis. ").concat(p, " utilise ").concat(b, " vis pour construire une grue."),
+          asks: ["Combien de vis reste-t-il ?", "Combien de sachets y a-t-il ?", "Combien de grues ".concat(p, " construit-").concat(il, " ?")],
+          parts: [{ x: n, o: "\xD7", y: t, lab: "Le nombre de vis dans la bo\xEEte : ".concat(n, " \xD7 ").concat(t), w: ["".concat(n, " + ").concat(t), "".concat(t, " \u2212 ").concat(b)] }, { x: "r", o: "\u2212", y: b, lab: "Ce qui reste : le nombre de vis \u2212 ".concat(b), w: ["Le nombre de vis + ".concat(b), "".concat(b, " \xF7 ").concat(n)] }],
+          S: (v) => "Il reste ".concat(v, " vis.")
+        };
+      }
+    ];
+    const P = pick(l == 1 ? T1 : l == 2 ? T2 : T3)();
+    let r = 0;
+    const st = [];
+    st.push({ type: "choice", p: "1. Que cherche-t-on ?", choices: shuffle(P.asks), ans: P.asks[0], tip: "La question est souvent la derni\xE8re phrase, celle qui demande \xAB combien \xBB.", done: "On cherche : " + P.asks[0] });
+    P.parts.forEach((q, i) => {
+      const x = q.x == "r" ? r : q.x, y = q.y == "r" ? r : q.y;
+      const v = calc(x, q.o, y);
+      if (q.lab) st.push({ type: "choice", p: "".concat(st.length + 1, ". ").concat(i ? "Et ensuite, que faut-il calculer ?" : "Que faut-il calculer d\u2019abord ?"), choices: shuffle([q.lab, ...q.w]), ans: q.lab, tip: i ? "Avec le premier r\xE9sultat, on peut maintenant r\xE9pondre \xE0 la question." : "Cherche d\u2019abord ce qu\u2019on ne conna\xEEt pas encore, mais qui est utile.", done: q.lab });
+      else st.push({ type: "choice", p: "".concat(st.length + 1, ". Quelle op\xE9ration faut-il faire ?"), choices: l == 1 ? ["+", "\u2212"] : ["+", "\u2212", "\xD7", "\xF7"], ans: q.o, tip: OPT[q.o], done: "Op\xE9ration : " + q.o + " (" + OPT[q.o].toLowerCase().replace(".", "") + ")", big: 1 });
+      st.push({ type: "num", p: "".concat(st.length + 1, ". Calcule : ").concat(fmt(x), " ").concat(q.o, " ").concat(fmt(y), " ="), ans: v, tip: q.o == "\xF7" ? "Pense \xE0 la table : combien de fois ".concat(y, " pour faire ").concat(x, " ?") : "Tu peux poser l\u2019op\xE9ration sur ton cahier.", done: "".concat(fmt(x), " ").concat(q.o, " ").concat(fmt(y), " = ").concat(fmt(v)) });
+      r = v;
+    });
+    const wr = [.../* @__PURE__ */ new Set([r + R(1, 9), Math.max(1, r - R(1, 9)), P.parts[0].x == "r" ? r + 10 : P.parts[0].x])].filter((v) => v !== r && v > 0).slice(0, 2);
+    st.push({ type: "choice", p: "".concat(st.length + 1, ". Quelle est la bonne phrase r\xE9ponse ?"), choices: shuffle([P.S(r), ...wr.map(P.S)]), ans: P.S(r), tip: "La phrase r\xE9ponse reprend les mots de la question, avec le r\xE9sultat de ton calcul.", done: P.S(r) });
+    return { type: "steps", text: P.text, st, k: 0, bad: 0, say: P.text, noListen: 0 };
+  }, genOrth2 = function(l) {
+    const s = pick(ORTH[l]);
+    return { type: "choice", txt: 1, html: "Quel mot est bien \xE9crit ?", choices: shuffle(s), ans: s[0], wide: 1, noListen: 1, tip: "On \xE9crit \xAB ".concat(s[0], " \xBB. Regarde-le bien, cache-le, puis \xE9cris-le dans ta t\xEAte.") };
+  }, genHomo2 = function(l) {
+    const [s, ans, c] = pick(HOMO[l]);
+    const k = c[0].toLowerCase();
+    return { type: "choice", txt: 1, html: esc(s).replace("___", '<span class="blank">?</span>'), say: s.replace("___", ans), choices: c, ans, show: s.replace("___", ans), tip: HTIP[HK[k] || k] || "" };
+  }, genPlur2 = function(l) {
+    const a = pick(ADJ);
+    let sg, ok, w;
+    if (l == 1) {
+      const n = pick(N1);
+      sg = gp("un", n, a.m, a.pre);
+      ok = gp("des", n + "s", a.m + "s", a.pre);
+      w = [gp("des", n + "s", a.m, a.pre), gp("des", n, a.m + "s", a.pre), gp("des", n, a.m, a.pre)];
+    } else if (l == 2) {
+      const [n, p] = pick(N2);
+      sg = gp("un", n, a.m, a.pre);
+      ok = gp("des", p, a.m + "s", a.pre);
+      w = [gp("des", n + "s", a.m + "s", a.pre), gp("des", p, a.m, a.pre)];
+    } else {
+      const n = pick(N3);
+      sg = gp("une", n, a.f, a.pre);
+      ok = gp("des", n + "s", a.f + "s", a.pre);
+      w = [gp("des", n + "s", a.m + "s", a.pre), gp("des", n + "s", a.f, a.pre), gp("des", n, a.f + "s", a.pre)];
+    }
+    return {
+      type: "choice",
+      txt: 1,
+      html: "Mets au pluriel :<br><mark>".concat(esc(sg), "</mark>"),
+      say: "Mets au pluriel : " + sg,
+      choices: shuffle([ok, ...shuffle(w).slice(0, 2)]),
+      ans: ok,
+      wide: 1,
+      tip: l == 1 ? "Au pluriel, le nom ET l\u2019adjectif prennent un -s." : l == 2 ? "Les mots en -eau et -eu prennent un -x. Les mots en -al deviennent -aux : un cheval, des chevaux." : "Si le nom est f\xE9minin, l\u2019adjectif prend un -e. Au pluriel, il prend aussi un -s : des petites fleurs."
+    };
+  }, genConj2 = function(l) {
+    const pool = l == 3 ? { ...VB[3], ...VB[1] } : VB[l];
+    const inf = pick(Object.keys(pool)), F = pool[inf], i = R(0, 5);
+    const ok = el(PR[i], F[i]);
+    const w = [...new Set(F.map((f) => el(PR[i], f)).filter((x) => x != ok))];
+    return {
+      type: "choice",
+      txt: 1,
+      html: "Verbe <mark>".concat(inf, "</mark> au pr\xE9sent :<br>").concat(esc(PR[i] == "je" ? "je / j\u2019" : PR[i]), ' <span class="blank">?</span>'),
+      say: "Conjugue le verbe ".concat(inf, " au pr\xE9sent, avec ").concat(PR[i]),
+      choices: shuffle([ok, ...shuffle(w).slice(0, 2)]),
+      ans: ok,
+      wide: 1,
+      tip: "".concat(inf, " au pr\xE9sent : ") + F.map((f, k) => el(PR[k], f)).join(", ") + "."
+    };
+  }, genNat2 = function(l) {
+    const ok = l == 1 ? ["N", "V"] : l == 2 ? ["N", "V", "D"] : ["N", "V", "D", "A"];
+    const tk = pick(PHR).split(" ").map((x) => x.split("|"));
+    const tg = pick(tk.filter((t) => ok.includes(t[1])));
+    return {
+      type: "choice",
+      txt: 1,
+      html: "Quelle est la nature du mot en jaune ?<br>" + tk.map((t) => t === tg ? "<mark>".concat(esc(t[0]), "</mark>") : esc(t[0])).join(" ") + ".",
+      say: "Quelle est la nature du mot " + tg[0] + " dans la phrase : " + tk.map((t) => t[0]).join(" "),
+      choices: ok.map((k) => NAT[k]),
+      ans: NAT[tg[1]],
+      wide: 1,
+      tip: "Le nom d\xE9signe une personne, un animal ou une chose. Le verbe dit ce qu\u2019on fait (hier, il\u2026). Le d\xE9terminant est juste avant le nom (le, une, mes\u2026). L\u2019adjectif d\xE9crit le nom (petit, rouge\u2026)."
+    };
+  }, genDict2 = function(l) {
+    const w = pick(DICT[l]);
+    return { type: "text", html: "\xC9coute et \xE9cris :", say: w, ans: w, tip: "\xC9coute encore une fois et dis le mot doucement, son par son, en l\u2019\xE9crivant." };
+  }, save2 = function() {
+    saveLocal();
+  }, say2 = function(t) {
+    if (!tts || !t) return;
+    try {
+      const sy = window.speechSynthesis;
+      sy.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = "fr-FR";
+      u.rate = 0.9;
+      const v = sy.getVoices().find((x) => /^fr/i.test(x.lang));
+      if (v) u.voice = v;
+      sy.speak(u);
+    } catch (e) {
+    }
+  }, robot2 = function() {
+    const built = ROBO.filter((p) => S.stars >= p.at).length, gold = built >= 10;
+    const M = gold ? "#f5c542" : "#e3e9f4", D = gold ? "#c9970f" : "#aab7cf";
+    const P = [
+      '<rect x="66" y="186" width="26" height="66" rx="9" fill="'.concat(D, '"/><rect x="208" y="186" width="26" height="66" rx="9" fill="').concat(D, '"/><path d="M68 254q11 34 11 44q0-10 11-44z" fill="#ffd23f"/><path d="M210 254q11 34 11 44q0-10 11-44z" fill="#ffd23f"/>'),
+      '<rect x="78" y="288" width="144" height="38" rx="19" fill="#3a4257"/><circle cx="104" cy="307" r="11" fill="'.concat(M, '"/><circle cx="150" cy="307" r="11" fill="').concat(M, '"/><circle cx="196" cy="307" r="11" fill="').concat(M, '"/>'),
+      '<path d="M96 202L60 238V262" stroke="'.concat(M, '" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 202L240 230" stroke="').concat(M, '" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="60" cy="266" r="11" fill="').concat(D, '"/>'),
+      '<rect x="92" y="176" width="116" height="110" rx="18" fill="'.concat(M, '"/><path d="M182 176h8a18 18 0 0 1 18 18v74a18 18 0 0 1-18 18h-8z" fill="').concat(D, '"/>'),
+      '<rect x="114" y="198" width="72" height="46" rx="8" fill="#14213f"/><path d="M120 222h14l6-12 8 24 6-12h26" stroke="#6ff3ff" stroke-width="3" fill="none" stroke-linejoin="round"/>',
+      '<rect x="138" y="160" width="24" height="18" fill="'.concat(D, '"/><rect x="102" y="92" width="96" height="72" rx="20" fill="').concat(M, '"/><path d="M172 92h6a20 20 0 0 1 20 20v32a20 20 0 0 1-20 20h-6z" fill="').concat(D, '"/><rect x="132" y="144" width="36" height="6" rx="3" fill="#3a4257"/>'),
+      '<circle cx="130" cy="122" r="12" fill="#14213f"/><circle cx="170" cy="122" r="12" fill="#14213f"/><circle cx="130" cy="122" r="7" fill="#6ff3ff"/><circle cx="170" cy="122" r="7" fill="#6ff3ff"/><circle cx="127" cy="119" r="2.5" fill="#fff"/><circle cx="167" cy="119" r="2.5" fill="#fff"/>',
+      '<path d="M150 92V64" stroke="'.concat(D, '" stroke-width="5"/><circle cx="150" cy="56" r="9" fill="#ff6b4a"/>'),
+      '<path d="M240 230l16-4 8-14M240 230l14 10 4 16" stroke="#ff6b4a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    ];
+    const idx = [8, 0, 2, 1, 6, 3, 4, 5, 7];
+    const g = P.map((s, i) => {
+      const r = idx[i];
+      const on = r < built;
+      return '<g class="'.concat(on ? "" : "off").concat(r == built ? " nx" : "", '">').concat(s, "</g>");
+    }).join("");
+    return '<svg id="robot" viewBox="40 40 240 300" role="img" aria-label="Robot en construction : '.concat(built, " pi\xE8ces sur ").concat(ROBO.length, '"><ellipse cx="150" cy="330" rx="96" ry="8" fill="#000" opacity=".18"/>').concat(g, "</svg>");
+  }, home2 = function() {
+    const nm = S.name ? esc(S.name) : "ing\xE9nieur";
+    const built = ROBO.filter((p) => S.stars >= p.at).length, nx = ROBO[built];
+    const td = S.log.filter((x) => x.d == today());
+    const sect = SECT.map(([s, t, c]) => '<section class="subj" style="--c:'.concat(c, '"><h2><i></i>').concat(t, '</h2><div class="grid">').concat(avail().filter((k) => k.s == s).map((k) => {
+      const v = sk(k.id);
+      return '<button class="tile" data-go="'.concat(k.id, '"><b>').concat(k.n, "</b><small>").concat(k.h, '</small><span class="pips">').concat([1, 2, 3].map((i) => '<span class="'.concat(i <= v.l ? "on" : "", '"></span>')).join(""), "<em>niveau ").concat(v.l, "</em></span></button>");
+    }).join(""), "</div></section>")).join("");
+    return '<div class="band hero"><div class="wrap hgrid"><div><h1>Bonjour '.concat(nm, "\u00a0!</h1><p>").concat(td.length ? "Aujourd\u2019hui : ".concat(td.length, " mission").concat(td.length > 1 ? "s" : "", " termin\xE9e").concat(td.length > 1 ? "s" : "", ".") : "Pr\xEAt pour une mission de 3 minutes ?", '</p>\n <div class="count">').concat(STAR()).concat(S.stars, "</div>\n <p>").concat(nx ? "Prochaine pi\xE8ce : <b>".concat(nx.n, "</b>, encore <b>").concat(nx.at - S.stars, "</b> \xE9toile").concat(nx.at - S.stars > 1 ? "s" : "", ".") : "Ton robot est termin\xE9, en or. Champion !", '</p>\n <div class="parts" aria-hidden="true">').concat(ROBO.map((p, i) => '<span class="'.concat(i < built ? "on" : "", '"></span>')).join(""), "</div></div>").concat(robot2(), '</div></div>\n <div class="band" style="padding-top:0"><div class="wrap">\n <div class="go"><div><div><h2>Mission du jour</h2><p>5 questions : lecture, calcul pos\xE9, orthographe, probl\xE8me.</p></div><button class="big" data-go="mix">C\u2019est parti !</button></div>\n <div><div><h2>Lecture chrono</h2><p>Une histoire \xE0 lire \xE0 voix haute.</p></div><button class="big" data-go="lect">Je lis</button></div></div>\n ').concat(sect).concat(parent2(), "</div></div>");
+  }, parent2 = function() {
+    var _a;
+    const now = /* @__PURE__ */ new Date(), d7 = /* @__PURE__ */ new Set();
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(now);
+      d.setDate(now.getDate() - i);
+      d7.add(dstr(d));
+    }
+    const wk = S.log.filter((x) => d7.has(x.d)), min = Math.round(wk.reduce((a, x) => a + (x.ms || 0), 0) / 6e4);
+    const rows = SK.filter((s) => s.id != "lect").map((s) => {
+      const k = sk(s.id), p = k.tot ? Math.round(100 * k.ok / k.tot) : null;
+      return "<tr><td>".concat(s.n, "</td><td>").concat(k.l, " <small>(").concat(LV[k.l], ")</small></td><td>").concat(p == null ? "\u2014" : '<div class="bar"><i style="width:'.concat(p, '%"></i></div>'), "</td><td>").concat(p == null ? "\u2014" : p + " %", "</td><td>").concat(k.tot, "</td></tr>");
+    }).join("");
+    const W = (S.wpm || []).slice(-10), mx = Math.max(130, ...W.map((x) => x.w));
+    const wp = W.length ? '<div class="wpm">'.concat(W.map((x) => {
+      const tx = TEXTS.find((t) => t.id == x.id);
+      return "<div><span>".concat(esc(x.d.slice(8, 10) + "/" + x.d.slice(5, 7)), '</span><span title="').concat(esc(tx ? tx.t : ""), '"><i style="width:').concat(Math.round(100 * x.w / mx), '%"></i></span><b>').concat(x.w, " m/min</b></div>");
+    }).join(""), "</div>") : '<p class="note">Pas encore de lecture chronom\xE9tr\xE9e.</p>';
+    return '<details id="par"'.concat(confirmReset || msgPar || ((_a = $("#par")) == null ? void 0 : _a.open) ? " open" : "", '><summary>Espace parent</summary>\n <p class="note">Cette semaine : <b>').concat(wk.length, "</b> s\xE9ance").concat(wk.length > 1 ? "s" : "", ", environ <b>").concat(min, "</b> minute").concat(min > 1 ? "s" : "", " de travail. Une mission dure 2 \xE0 4 minutes. Le niveau d\u2019une notion monte quand l\u2019enfant r\xE9ussit au moins 80 % du premier coup lors d\u2019une s\xE9ance de cette notion, et redescend s\u2019il en r\xE9ussit 25 % ou moins.</p>\n <h3>Vitesse de lecture</h3>").concat(wp, '\n <p class="note">Mots lus par minute, mesur\xE9s par l\u2019enfant lui-m\xEAme (il appuie sur \xAB J\u2019ai fini \xBB) : c\u2019est une indication de progr\xE8s, pas une mesure de fluence officielle, qui compte seulement les mots lus correctement. Rep\xE8res souvent cit\xE9s : environ 90 mots par minute en fin de CE2, environ 120 en CM2.</p>\n <h3>R\xE9ussite par notion</h3>\n <div class="scroll"><table><thead><tr><th>Notion</th><th>Niveau</th><th>R\xE9ussite</th><th></th><th>Questions</th></tr></thead><tbody>').concat(rows, '</tbody></table></div>\n <p class="note">Niveau 1 \u2248 attendus de CE2, niveau 2 \u2248 fin de CE2, niveau 3 \u2248 CM1. Rep\xE8res indicatifs. Le calcul pos\xE9 suit la m\xE9thode des retenues \xAB on ajoute 10 en haut, 1 en bas \xBB pour la soustraction.</p>\n <h3>R\xE9glages</h3>\n <div class="set"><label>Pr\xE9nom <input type="text" id="name" maxlength="20" value="').concat(esc(S.name), '" autocomplete="off"></label>\n <label><input type="checkbox" id="syl"').concat(S.syl !== false ? " checked" : "", "> Syllabes en couleur</label>\n ").concat(tts ? '<label><input type="checkbox" id="auto"'.concat(S.auto ? " checked" : "", "> Lire chaque question \xE0 voix haute</label>") : "", '</div>\n <h3>Deux maisons, deux iPad</h3>\n <p class="note">La progression est enregistr\xE9e sur cet iPad seulement. Pour la retrouver sur l\u2019autre iPad : copiez le code ci-dessous, envoyez-le par message, puis collez-le dans cette case sur l\u2019autre iPad et touchez \xAB Charger ce code \xBB.</p>\n <div class="set"><button class="ghost" id="copy">Copier le code de sauvegarde</button></div>\n <textarea id="code" placeholder="Collez ici un code de sauvegarde" aria-label="Code de sauvegarde"></textarea>\n <div class="set"><button class="ghost" id="load">Charger ce code</button>').concat(msgPar ? "<span>".concat(esc(msgPar), "</span>") : "", '</div>\n <div class="set">').concat(confirmReset ? '<span>Tout effacer (\xE9toiles, niveaux, lectures) ?</span><button class="big" id="resetY">Oui, effacer</button><button class="ghost" id="resetN">Annuler</button>' : '<button class="ghost" id="reset">Remettre \xE0 z\xE9ro</button>', "</div></details>");
+  }, start2 = function(id) {
+    let qs = [], ids;
+    if (id == "lect") {
+      const lv = sk("lect").l;
+      const pool = TEXTS.filter((t) => t.l == lv && t.id != S.lastText);
+      const T = pick(pool.length ? pool : TEXTS.filter((t) => t.l == lv));
+      S.lastText = T.id;
+      ids = ["lect"];
+      qs = [{ type: "read", ph: "ready", tid: T.id, noListen: 1, sk: "lect" }, ...T.q.map(([q, a, w]) => ({ type: "choice", txt: 1, tid: T.id, html: '<p class="ask">'.concat(esc(q), "</p>"), say: q, choices: shuffle([a, ...w]), ans: a, wide: 1, tip: "Relis le texte : la r\xE9ponse y est \xE9crite.", sk: "lect" }))];
+    } else if (id == "mix") {
+      const rest = shuffle(avail().filter((s) => !["lect", "flash", "pose", "orth", "meth"].includes(s.id)).map((s) => s.id)).sort((a, b) => rate(a) - rate(b));
+      ids = ["flash", "orth", "pose", "meth", rest[0]];
+      qs = ids.map((s) => ({ ...SKM[s].g(sk(s).l), sk: s }));
+    } else {
+      ids = [id];
+      const n = SKM[id].len || 5;
+      for (let i = 0; i < n; i++) qs.push({ ...SKM[id].g(sk(id).l), sk: id });
+    }
+    run = { id, ids, qs, i: 0, tries: 0, res: [], wrong: [], entry: "", fb: null, t0: Date.now() };
+    view = "play";
+    draw2();
+    autoSay();
+  }, choicesHTML2 = function(c, ans, lock, wide) {
+    return '<div class="choices'.concat(wide ? " w" : "", '">').concat(c.map((x) => '<button data-c="'.concat(esc(x), '" class="').concat(run.wrong.includes(x) ? "no" : lock && x == ans ? "yes" : "", '"').concat(lock || run.wrong.includes(x) ? " disabled" : "", ">").concat(esc(x), "</button>")).join(""), "</div>");
+  }, fbHTML2 = function(lock) {
+    const f = run.fb;
+    if (!f) return "";
+    return '<div class="fb '.concat(f.good ? "good" : "bad", ' pop full" aria-live="polite"><p><strong>').concat(esc(nb(f.msg)), "</strong></p>").concat(f.ans != null ? "<p>La bonne r\xE9ponse : <b>".concat(esc(f.ans), "</b></p>") : "").concat(f.extra ? "<p>".concat(esc(f.extra), "</p>") : "").concat(f.tip ? "<p>".concat(esc(f.tip), "</p>") : "").concat(f.step ? '<button class="big" id="stepnext">Continuer</button>' : lock ? '<button class="big" id="next">'.concat(run.i < run.qs.length - 1 ? "Question suivante" : "Voir mon score", "</button>") : "", "</div>");
+  }, poseHTML2 = function(q) {
+    const W = Math.max(String(q.a).length, String(q.b).length, String(q.res).length);
+    const cols = [...Array(W).keys()].reverse();
+    const cur = q.st[q.p], key = (s) => s.k + s.col, has = (k) => q.st.some((s) => key(s) == k);
+    const cell = (k, cls) => {
+      const v = q.cells[k];
+      const act = cur && key(cur) == k;
+      return '<div class="'.concat(cls).concat(act ? " act" : "").concat(v == null && !act ? " e" : "", '">').concat(act && q.err != null ? '<span class="err">'.concat(q.err, "</span>") : v != null ? v : "", "</div>");
+    };
+    const da = String(q.a).split("").reverse(), db = String(q.b).split("").reverse();
+    const doneCol = (i) => q.st.findIndex((s) => s.k == "r" && s.col == i) < q.p;
+    const row = (f) => "<div></div>" + cols.map(f).join("");
+    let h = '<div class="pose" style="grid-template-columns:repeat('.concat(W + 1, ',auto)" aria-label="Op\xE9ration pos\xE9e">');
+    if (q.op != "\u2212") h += row((i) => has("c" + i) ? cell("c" + i, "c") : '<div class="c"></div>');
+    h += row((i) => {
+      var _a;
+      return "<div>".concat(q.op == "\u2212" && q.bor[i] && doneCol(i) ? "<sup>1</sup>" : "").concat((_a = da[i]) != null ? _a : "", "</div>");
+    });
+    h += "<div>".concat(q.op, "</div>") + cols.map((i) => {
+      var _a;
+      return "<div>".concat((_a = db[i]) != null ? _a : "", "</div>");
+    }).join("");
+    if (q.op == "\u2212") h += row((i) => has("c" + i) ? cell("c" + i, "c") : '<div class="c"></div>');
+    h += '<div class="ln" style="grid-column:1/-1;height:4px;width:100%"></div>';
+    h += row((i) => has("r" + i) ? cell("r" + i, "r") : "<div></div>");
+    return h + "</div>";
+  }, play2 = function() {
+    var _a, _b, _c;
+    const q = run.qs[run.i], s = SKM[q.sk];
+    const N = run.qs.length;
+    const dots = run.qs.map((_, i) => '<span class="'.concat(i < run.res.length ? run.res[i] ? "ok" : "no" : "").concat(i == run.i ? " cur" : "", '"></span>')).join("");
+    const lock = run.fb && !run.fb.retry && !run.fb.step;
+    let body = "", wide = 0;
+    if (q.type == "choice") {
+      const T = q.tid && TEXTS.find((t) => t.id == q.tid);
+      body = (T ? '<div class="text mini">'.concat(syl2(T.x), "</div>") : "") + '<div class="q'.concat(q.txt || q.html ? " txt" : "", '">').concat(q.html || esc(q.text), "</div>").concat(q.noListen ? "" : listenB()).concat(choicesHTML2(q.choices, q.ans, lock, q.wide));
+    } else if (q.type == "num") body = '<div class="q'.concat(q.txt ? " txt" : "", '">').concat(esc(q.text), "</div>").concat(listenB()).concat(lock ? '<div class="screen">'.concat(esc(run.entry) || "&nbsp;", "</div>") : padHTML());
+    else if (q.type == "text") body = '<div class="q txt">'.concat(q.html, "</div>").concat(listenB("\xC9couter le mot"), '<form class="dict" id="dform"><input id="dict" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="\xC9cris ici" value="').concat(esc(run.entry), '"').concat(lock ? " disabled" : "", ">").concat(lock ? "" : '<button class="big" type="submit">Valider</button>', "</form>");
+    else if (q.type == "flash") {
+      body = q.ph == "ready" ? '<p class="q txt" style="text-align:center">Un mot va appara\xEEtre tr\xE8s vite. Regarde bien !</p><button class="big" id="flashgo" style="justify-self:center">Je suis pr\xEAt</button>' : q.ph == "show" ? '<div class="flash">'.concat(esc(q.w), "</div>") : '<p class="q txt" style="text-align:center">Quel mot as-tu vu ?</p>'.concat(choicesHTML2(q.choices, q.ans, lock, 0));
+    } else if (q.type == "read") {
+      const T = TEXTS.find((t) => t.id == q.tid);
+      wide = 0;
+      body = q.ph == "ready" ? '<p class="q txt">Lis l\u2019histoire <b>\xE0 voix haute</b>, tranquillement. Appuie sur \xAB Je commence \xBB, puis sur \xAB J\u2019ai fini \xBB quand tu as lu le dernier mot.</p><button class="big" id="rgo" style="justify-self:center">Je commence</button><div class="text" style="filter:blur(6px);user-select:none" aria-hidden="true"><h3>'.concat(esc(T.t), "</h3>").concat(syl2(T.x), "</div>") : '<div class="text"><h3>'.concat(esc(T.t), "</h3>").concat(syl2(T.x), "</div>").concat(q.ph == "reading" ? '<button class="big" id="rend" style="justify-self:center">J\u2019ai fini !</button>' : tts ? '<button class="listen" id="model">'.concat(SPK, "\xC9couter quelqu\u2019un lire l\u2019histoire</button>") : "");
+    } else if (q.type == "steps") {
+      const st = q.st[q.k] || q.st[q.st.length - 1];
+      body = '<div class="prob full">'.concat(esc(q.text), "</div>").concat(listenB(), '<ol class="plan full">').concat(q.st.slice(0, q.k).map((x) => "<li><b>\u2713</b> ".concat(esc(x.done), "</li>")).join(""), "</ol>") + (q.k < q.st.length ? '<p class="ask full">'.concat(esc(st.p), "</p>") + (st.type == "choice" ? choicesHTML2(st.choices, st.ans, lock || ((_a = run.fb) == null ? void 0 : _a.step), !st.big) : ((_b = run.fb) == null ? void 0 : _b.step) ? "" : padHTML()) : "");
+    } else if (q.type == "pose") {
+      const cur = q.st[q.p];
+      body = '<p class="ask" style="text-align:center">Calcule en posant l\u2019op\xE9ration</p>'.concat(poseHTML2(q)).concat(run.fb && run.fb.retry ? '<p class="hintline"><b>'.concat(esc(nb(run.fb.msg)), "</b> ").concat(esc(run.fb.tip), "</p>") : cur && q.guide ? '<p class="hintline">'.concat(esc(cur.p), "</p>") : "").concat(lock ? "" : '<div class="pad p5">'.concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => '<button data-d="'.concat(n, '">').concat(n, "</button>")).join(""), "</div>"));
+    }
+    const fbFirst = run.fb && run.fb.retry && q.type != "pose";
+    return '<div class="top"><button id="quit">Quitter</button><div class="dots" aria-label="Question '.concat(run.i + 1, " sur ").concat(N, '">').concat(dots, '</div></div>\n <section class="card"><p class="kind full">').concat(s.n, " \xB7 ").concat(q.type == "read" ? "lecture" : "question ".concat(run.i + 1, " sur ").concat(N), "</p>").concat(fbFirst ? fbHTML2(lock) + body : body + (q.type == "pose" && ((_c = run.fb) == null ? void 0 : _c.retry) ? "" : fbHTML2(lock)), "</section>");
+  }, check2 = function(q, v) {
+    if (q.type == "num") return Number(v) === q.ans;
+    if (q.type == "choice" || q.type == "flash") return v === q.ans;
+    const n = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
+    return n(v) === n(q.ans);
+  }, win2 = function(first) {
+    if (first) {
+      run.res.push(1);
+      S.stars++;
+    }
+  }, answer2 = function(v) {
+    var _a;
+    const q = run.qs[run.i];
+    if (run.fb && !run.fb.retry) return;
+    if (v === "" || v == null) return;
+    if (q.type == "steps") return stepAnswer2(q, v);
+    if (check2(q, v)) {
+      win2(!run.tries);
+      run.fb = { good: 1, msg: run.tries ? "Bien rattrap\xE9 !" : pick(PRAISE) };
+    } else {
+      if (!run.tries) run.res.push(0);
+      run.tries++;
+      if (q.type == "choice" || q.type == "flash") run.wrong.push(v);
+      const near = q.type == "text" && strip(v) === strip(q.ans);
+      if (run.tries >= 2) run.fb = { msg: "Ce n\u2019est pas grave, on apprend !", ans: q.show || (q.type == "num" ? fmt(q.ans) : q.ans), tip: q.tip };
+      else {
+        run.fb = { retry: 1, msg: near ? "Presque ! Regarde bien les accents." : q.type == "flash" ? "Pas tout \xE0 fait\u2026 on le remontre !" : "Pas tout \xE0 fait\u2026 essaie encore !", tip: q.tip };
+        if (q.type == "flash") q.ph = "ready";
+        if (q.type == "num") run.entry = "";
+        if (q.type == "text") run.entry = v;
+      }
+    }
+    draw2();
+    (_a = $("#next")) == null ? void 0 : _a.focus();
+  }, stepAnswer2 = function(q, v) {
+    var _a;
+    const st = q.st[q.k];
+    if ((_a = run.fb) == null ? void 0 : _a.step) return;
+    const ok = st.type == "num" ? Number(v) === st.ans : v === st.ans;
+    if (ok) {
+      run.fb = null;
+      stepAdvance2(q);
+    } else {
+      q.bad = 1;
+      run.tries++;
+      if (st.type == "choice") run.wrong.push(v);
+      run.entry = "";
+      run.fb = run.tries >= 2 ? { step: 1, msg: "Voici la r\xE9ponse :", ans: st.type == "num" ? fmt(st.ans) : st.ans, tip: st.tip } : { retry: 1, msg: "Pas tout \xE0 fait\u2026 essaie encore !", tip: st.tip };
+      draw2();
+    }
+  }, stepAdvance2 = function(q) {
+    var _a;
+    q.k++;
+    run.tries = 0;
+    run.wrong = [];
+    run.entry = "";
+    run.fb = null;
+    if (q.k >= q.st.length) {
+      if (q.bad) run.res.push(0);
+      else {
+        run.res.push(1);
+        S.stars++;
+      }
+      run.fb = { good: !q.bad, msg: q.bad ? "Probl\xE8me termin\xE9 ! Tu as suivi toutes les \xE9tapes." : "Probl\xE8me r\xE9solu, bravo !" };
+    }
+    draw2();
+    (_a = $("#next")) == null ? void 0 : _a.focus();
+  }, poseKey2 = function(d) {
+    var _a;
+    const q = run.qs[run.i];
+    if (q.type != "pose" || q.p >= q.st.length) return;
+    const st = q.st[q.p];
+    const k = st.k + st.col;
+    if (d == st.v) {
+      q.cells[k] = d;
+      q.p++;
+      q.err = null;
+      run.tries = 0;
+      run.fb = null;
+    } else {
+      q.bad = 1;
+      run.tries++;
+      q.err = d;
+      if (run.tries >= 2) {
+        q.cells[k] = st.v;
+        q.p++;
+        q.err = null;
+        run.tries = 0;
+        run.fb = { retry: 1, msg: "Je t\u2019aide :", tip: st.h };
+      } else run.fb = { retry: 1, msg: "Oups, v\xE9rifie !", tip: st.h };
+    }
+    if (q.p >= q.st.length) {
+      if (q.bad) run.res.push(0);
+      else {
+        run.res.push(1);
+        S.stars++;
+      }
+      run.fb = { good: !q.bad, msg: q.bad ? "Op\xE9ration termin\xE9e, bien pers\xE9v\xE9r\xE9 !" : pick(PRAISE) + " Op\xE9ration parfaite.", extra: "".concat(fmt(q.a), " ").concat(q.op, " ").concat(fmt(q.b), " = ").concat(fmt(q.res)) };
+    }
+    draw2();
+    if (!(run.fb && !run.fb.good && run.fb.retry)) (_a = $("#next")) == null ? void 0 : _a.focus();
+  }, next2 = function() {
+    run.i++;
+    run.tries = 0;
+    run.wrong = [];
+    run.entry = "";
+    run.fb = null;
+    if (run.i >= run.qs.length) return finish2();
+    draw2();
+    autoSay();
+  }, finish2 = function() {
+    const ok = run.res.filter(Boolean).length, N = run.qs.length;
+    S.stars++;
+    S.n = (S.n || 0) + 1;
+    const ch = [];
+    run.ids.forEach((id) => {
+      const k = sk(id), r = run.qs.map((q, i) => q.sk == id ? run.res[i] : null).filter((x) => x != null), g = r.filter(Boolean).length;
+      k.ok += g;
+      k.tot += r.length;
+      k.runs++;
+      if (r.length >= 3) {
+        if (g / r.length >= 0.8 && k.l < 3) {
+          k.l++;
+          ch.push(["up", SKM[id].n, k.l]);
+        } else if (g / r.length <= 0.25 && k.l > 1) {
+          k.l--;
+          ch.push(["down", SKM[id].n, k.l]);
+        }
+      }
+    });
+    S.log.push({ d: today(), sk: run.id, ok, ms: Math.min(Date.now() - run.t0, 20 * 6e4) });
+    if (S.log.length > 400) S.log = S.log.slice(-400);
+    last = { ok, N, ch, id: run.id };
+    save2();
+    run = null;
+    view = "end";
+    draw2();
+  }, end2 = function() {
+    const { ok, N, ch } = last;
+    const td = S.log.filter((x) => x.d == today()).length;
+    const r = ok / N;
+    const msg = r == 1 ? "Sans faute, incroyable !" : r >= 0.8 ? "Tr\xE8s belle mission !" : r >= 0.4 ? "Bien travaill\xE9, tu progresses !" : "Mission accomplie, tu as \xE9t\xE9 courageux !";
+    const built = ROBO.filter((p) => S.stars >= p.at).length, newPart = ROBO.filter((p) => p.at <= S.stars && p.at > S.stars - ok - 1 && p.at > 0);
+    return '<div class="band hero" style="min-height:100vh;padding-bottom:40px"><div class="end pop"><h1>'.concat(msg, '</h1>\n <div class="starrow">').concat(run === null ? Array.from({ length: N }, (_, i) => STAR(i < ok ? "#ffd23f" : "rgba(255,255,255,.25)")).join("") : "", '</div>\n <p style="font-size:20px;margin:0">').concat(ok, " \xE9toile").concat(ok > 1 ? "s" : "", " + 1 \xE9toile bonus pour la mission termin\xE9e.</p>\n ").concat(newPart.length ? '<p style="font-size:22px;margin:0"><b>Nouvelle pi\xE8ce pour ton robot : '.concat(esc(newPart[newPart.length - 1].n), ' !</b></p><div style="width:min(240px,60vw)">').concat(robot2(), "</div>") : "", "\n ").concat(ch.map(([t, n, l]) => t == "up" ? '<p style="font-size:20px;margin:0"><b>'.concat(esc(n), "</b> : tu passes au niveau ").concat(l, " !</p>") : '<p style="margin:0">'.concat(esc(n), " : on revient au niveau ").concat(l, " pour bien s\u2019entra\xEEner.</p>")).join(""), "\n ").concat(td % 3 == 0 ? '<div class="pause"><b>Pause bien m\xE9rit\xE9e !</b> L\xE8ve-toi, fais 10 sauts sur place et bois un verre d\u2019eau, puis reviens si tu veux.</div>' : "", '\n <div class="btns"><button class="big" id="again">Encore une mission</button><button class="ghost" id="home" style="color:var(--ink)">Retour \xE0 l\u2019atelier</button></div></div></div>');
+  }, draw2 = function() {
+    var _a;
+    $("#app").innerHTML = view == "play" ? play2() : view == "end" ? end2() : home2();
+    document.body.classList.toggle("tts", !!tts);
+    if (view != "home") scrollTo(0, 0);
+    if (view == "play") {
+      const q = run.qs[run.i];
+      if (q.type == "text" && !(run.fb && !run.fb.retry)) (_a = $("#dict")) == null ? void 0 : _a.focus();
+      if (q.type == "flash" && q.ph == "show") {
+        clearTimeout(flashT);
+        flashT = setTimeout(() => {
+          if (run && run.qs[run.i] === q) {
+            q.ph = "ask";
+            run.fb = run.fb && run.fb.retry ? run.fb : null;
+            draw2();
+          }
+        }, q.ms);
+      }
+    }
+  };
+  var genFlash = genFlash2, syl = syl2, genAdd = genAdd2, genSub = genSub2, genTab = genTab2, genComp = genComp2, genCmp = genCmp2, genPose = genPose2, genProb = genProb2, genMeth = genMeth2, genOrth = genOrth2, genHomo = genHomo2, genPlur = genPlur2, genConj = genConj2, genNat = genNat2, genDict = genDict2, save = save2, say = say2, robot = robot2, home = home2, parent = parent2, start = start2, choicesHTML = choicesHTML2, fbHTML = fbHTML2, poseHTML = poseHTML2, play = play2, check = check2, win = win2, answer = answer2, stepAnswer = stepAnswer2, stepAdvance = stepAdvance2, poseKey = poseKey2, next = next2, finish = finish2, end = end2, draw = draw2;
+  const $ = (s) => document.querySelector(s);
+  const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const shuffle = (a) => {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = R(0, i);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const dstr = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const today = () => dstr(/* @__PURE__ */ new Date());
+  const nb = (s) => String(s).replace(/ ([!?:;])/g, "\xA0$1");
+  const STAR = (c = "#ffd23f") => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="'.concat(c, '" stroke="#d9a400" stroke-width="1.2" stroke-linejoin="round"/></svg>');
+  const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const PRAISE = ["Bravo !", "Super !", "G\xE9nial !", "Excellent !", "Parfait !", "Bien jou\xE9 !", "Trop fort !", "Comme un ing\xE9nieur !"];
+  const KIDS = [["L\xE9o", "il"], ["In\xE8s", "elle"], ["Sami", "il"], ["Jade", "elle"], ["Noah", "il"], ["Lina", "elle"], ["Adam", "il"], ["Zo\xE9", "elle"]];
+  const COL = ["unit\xE9s", "dizaines", "centaines", "milliers", "dizaines de mille"];
+  const FLASH = {
+    1: [["bateau", "g\xE2teau", "r\xE2teau", "chapeau"], ["lapin", "sapin", "lutin", "matin"], ["robot", "rabot", "rebond", "robe"], ["poule", "moule", "boule", "foule"], ["vis", "vie", "vise", "avis"], ["roue", "route", "rose", "loupe"], ["tige", "tigre", "titre", "tire"], ["carte", "tarte", "carpe", "cave"], ["fus\xE9e", "mus\xE9e", "rus\xE9e", "fusil"], ["clou", "cou", "cl\xE9", "loup"]],
+    2: [["machine", "marine", "racine", "farine"], ["plan\xE8te", "plaquette", "lunette", "palette"], ["moteur", "monteur", "menteur", "meneur"], ["bouton", "b\xE2ton", "mouton", "boulon"], ["batterie", "bataille", "barri\xE8re", "bact\xE9rie"], ["\xE9cran", "\xE9crou", "\xE9crin", "\xE9cart"], ["capteur", "chanteur", "capitaine", "capture"], ["aimant", "amant", "aimable", "diamant"], ["circuit", "biscuit", "cirque", "crocus"], ["levier", "l\xE9vrier", "lever", "lierre"]],
+    3: [["construire", "conduire", "construit", "instruire"], ["\xE9lectricit\xE9", "\xE9lectrique", "\xE9lasticit\xE9", "\xE9lectronique"], ["engrenage", "encourage", "enregistre", "engagement"], ["exp\xE9rience", "exp\xE9rimente", "existence", "esp\xE9rance"], ["scientifique", "sp\xE9cifique", "pacifique", "sympathique"], ["ing\xE9nieur", "ing\xE9nieux", "int\xE9rieur", "inventeur"], ["t\xE9l\xE9commande", "t\xE9l\xE9phone", "recommande", "t\xE9l\xE9vision"], ["microscope", "t\xE9lescope", "p\xE9riscope", "kal\xE9idoscope"], ["laboratoire", "observatoire", "obligatoire", "oratoire"], ["d\xE9couverte", "couverture", "d\xE9coupage", "recouverte"]]
+  };
+  const FMS = { 1: 1300, 2: 950, 3: 700 };
+  const TEXTS = [
+    {
+      id: "t1",
+      l: 1,
+      t: "Le robot de Tom",
+      x: "Tom a cons\xB7truit un pe\xB7tit ro\xB7bot. Il a des roues, deux bras et u\xB7ne t\xEA\xB7te car\xB7r\xE9e. Quand Tom ap\xB7puie sur le bou\xB7ton vert, le ro\xB7bot a\xB7van\xB7ce. Quand il ap\xB7puie sur le bou\xB7ton rou\xB7ge, le ro\xB7bot s\u2019ar\xB7r\xEA\xB7te. Ce ma\xB7tin, le ro\xB7bot a ra\xB7mas\xB7s\xE9 tou\xB7tes les bil\xB7les sous le lit !",
+      q: [["Que se passe-t-il quand Tom appuie sur le bouton rouge ?", "Le robot s\u2019arr\xEAte", ["Le robot avance", "Le robot chante"]], ["Qu\u2019a ramass\xE9 le robot ce matin ?", "Des billes", ["Des cartes", "Des chaussettes"]]]
+    },
+    {
+      id: "t2",
+      l: 1,
+      t: "Le volcan en bouteille",
+      x: "Li\xB7na fait u\xB7ne ex\xB7p\xE9\xB7rien\xB7ce. El\xB7le met du vi\xB7nai\xB7gre dans u\xB7ne bou\xB7teil\xB7le. Puis el\xB7le a\xB7jou\xB7te u\xB7ne cuil\xB7l\xE8\xB7re de bi\xB7car\xB7bo\xB7na\xB7te. Tout \xE0 coup, u\xB7ne mous\xB7se blan\xB7che mon\xB7te et d\xE9\xB7bor\xB7de, com\xB7me un vol\xB7can ! Li\xB7na rit. El\xB7le a com\xB7pris que les deux pro\xB7duits font des bul\xB7les de gaz quand on les m\xE9\xB7lan\xB7ge.",
+      q: [["Que met Lina en premier dans la bouteille ?", "Du vinaigre", ["Du lait", "Du sable"]], ["\xC0 quoi ressemble la mousse qui d\xE9borde ?", "\xC0 un volcan", ["\xC0 un nuage", "\xC0 une glace"]]]
+    },
+    {
+      id: "t3",
+      l: 2,
+      t: "Le tournoi de cartes",
+      x: "Sa\xB7me\xB7di, No\xB7ah par\xB7ti\xB7ci\xB7pe \xE0 un tour\xB7noi de car\xB7tes Po\xB7k\xE9\xB7mon au club du quar\xB7tier. Il a pr\xE9\xB7pa\xB7r\xE9 son pa\xB7quet pen\xB7dant tou\xB7te la se\xB7mai\xB7ne. Au pre\xB7mier match, il perd, mais il ne se d\xE9\xB7cou\xB7ra\xB7ge pas. Il chan\xB7ge deux car\xB7tes et ga\xB7gne les trois mat\xB7chs sui\xB7vants. \xC0 la fin, l\u2019ar\xB7bi\xB7tre lui don\xB7ne un bad\xB7ge bril\xB7lant. No\xB7ah est fier : il a ap\xB7pris de ses er\xB7reurs.",
+      q: [["Combien de matchs Noah gagne-t-il ?", "Trois", ["Un", "Quatre"]], ["Que fait Noah apr\xE8s avoir perdu ?", "Il change deux cartes", ["Il rentre chez lui", "Il arr\xEAte le tournoi"]]]
+    },
+    {
+      id: "t4",
+      l: 2,
+      t: "Les engrenages",
+      x: "Dans u\xB7ne hor\xB7lo\xB7ge, il y a des roues a\xB7vec des dents : ce sont des en\xB7gre\xB7na\xB7ges. Quand u\xB7ne roue tour\xB7ne, ses dents pous\xB7sent les dents de la roue voi\xB7si\xB7ne. La deu\xB7xi\xE8\xB7me roue tour\xB7ne a\xB7lors dans l\u2019au\xB7tre sens. U\xB7ne pe\xB7ti\xB7te roue tour\xB7ne plus vi\xB7te qu\u2019u\xB7ne gran\xB7de. Les in\xB7g\xE9\xB7nieurs u\xB7ti\xB7li\xB7sent les en\xB7gre\xB7na\xB7ges dans les v\xE9\xB7los, les voi\xB7tu\xB7res et les ro\xB7bots.",
+      q: [["Dans quel sens tourne la deuxi\xE8me roue ?", "Dans l\u2019autre sens", ["Dans le m\xEAme sens", "Elle ne tourne pas"]], ["Quelle roue tourne le plus vite ?", "La petite roue", ["La grande roue", "Elles vont pareil"]]]
+    },
+    {
+      id: "t5",
+      l: 3,
+      t: "Un robot sur Mars",
+      x: "Sur la pla\xB7n\xE8\xB7te Mars, un ro\xB7bot nom\xB7m\xE9 Per\xB7s\xE9\xB7v\xE9\xB7ran\xB7ce ex\xB7plo\xB7re le sol rou\xB7ge. Il rou\xB7le tr\xE8s len\xB7te\xB7ment pour ne pas tom\xB7ber dans un trou. A\xB7vec son bras ar\xB7ti\xB7cu\xB7l\xE9, il per\xB7ce les ro\xB7ches et ran\xB7ge des \xE9\xB7chan\xB7til\xB7lons dans de pe\xB7tits tu\xB7bes. Les scien\xB7ti\xB7fi\xB7ques es\xB7p\xE8\xB7rent d\xE9\xB7cou\xB7vrir si de mi\xB7nus\xB7cu\xB7les \xEA\xB7tres vi\xB7vants ont e\xB7xis\xB7t\xE9 l\xE0-bas, il y a des mil\xB7liards d\u2019an\xB7n\xE9es. Les mes\xB7sa\xB7ges du ro\xB7bot met\xB7tent plu\xB7sieurs mi\xB7nu\xB7tes pour ar\xB7ri\xB7ver jus\xB7qu\u2019\xE0 la Ter\xB7re.",
+      q: [["Pourquoi le robot roule-t-il lentement ?", "Pour ne pas tomber dans un trou", ["Parce qu\u2019il est fatigu\xE9", "Pour \xE9conomiser de l\u2019eau"]], ["O\xF9 range-t-il les \xE9chantillons de roche ?", "Dans de petits tubes", ["Dans une bo\xEEte en carton", "Dans sa t\xEAte"]]]
+    },
+    {
+      id: "t6",
+      l: 3,
+      t: "Construire un pont",
+      x: "Pour un d\xE9\xB7fi en clas\xB7se, Ja\xB7de et Sa\xB7mi doi\xB7vent cons\xB7trui\xB7re un pont a\xB7vec des spa\xB7ghet\xB7tis et de la p\xE2\xB7te \xE0 mo\xB7de\xB7ler. Le pont doit te\xB7nir au-des\xB7sus de deux ta\xB7bles et sup\xB7por\xB7ter u\xB7ne pe\xB7ti\xB7te voi\xB7tu\xB7re. Leur pre\xB7mier pont s\u2019\xE9\xB7crou\xB7le. A\xB7lors ils ob\xB7ser\xB7vent les vrais ponts : ils re\xB7mar\xB7quent des tri\xB7an\xB7gles par\xB7tout. Ils re\xB7font leur pont a\xB7vec des tri\xB7an\xB7gles, et cet\xB7te fois, il r\xE9\xB7sis\xB7te ! Les tri\xB7an\xB7gles ren\xB7dent les cons\xB7truc\xB7tions plus so\xB7li\xB7des.",
+      q: [["Quelle forme rend le pont plus solide ?", "Le triangle", ["Le carr\xE9", "Le cercle"]], ["Avec quoi construisent-ils le pont ?", "Des spaghettis et de la p\xE2te \xE0 modeler", ["Du bois et des clous", "Des briques"]]]
+    }
+  ];
+  const words = (x) => x.replace(/·/g, "").split(/\s+/).filter((w) => /[A-Za-zÀ-ÿ0-9]/.test(w)).length;
+  const plain = (x) => x.replace(/·/g, "");
+  const OPT = { "+": "On ajoute quand on r\xE9unit deux quantit\xE9s ou quand on gagne quelque chose.", "\u2212": "On enl\xE8ve quand on perd, quand on utilise, ou pour trouver ce qui reste.", "\xD7": "On multiplie quand la m\xEAme quantit\xE9 se r\xE9p\xE8te plusieurs fois.", "\xF7": "On divise quand on partage en parts \xE9gales." };
+  const calc = (x, o, y) => o == "+" ? x + y : o == "\u2212" ? x - y : o == "\xD7" ? x * y : x / y;
+  const ORTH = {
+    1: [["maison", "maizon", "m\xE9son"], ["\xE9cole", "\xE9colle", "\xE9col"], ["cheval", "chevale", "cheuval"], ["jardin", "jardain", "jardun"], ["poisson", "poissont", "po\xE7on"], ["robot", "robo", "robeau"], ["bateau", "bato", "batau"], ["lapin", "lapain", "lapun"], ["gar\xE7on", "garcon", "garsson"], ["fen\xEAtre", "fenaitre", "fen\xE8tre"], ["v\xE9lo", "v\xE9lot", "v\xE9lau"], ["ballon", "balon", "ballont"]],
+    2: [["toujours", "toujour", "tousjours"], ["beaucoup", "beaucou", "bocoup"], ["maintenant", "maintenan", "mintenant"], ["pourquoi", "pourcoi", "pourquois"], ["longtemps", "longtemp", "lontemps"], ["aujourd\u2019hui", "aujourdui", "aujourd\u2019huit"], ["ensemble", "ensamble", "emsemble"], ["souvent", "souvant", "souvens"], ["machine", "machinne", "mashine"], ["moteur", "motteur", "moteure"], ["quelquefois", "quelquesfois", "quelquefoi"], ["bient\xF4t", "bientot", "biant\xF4t"]],
+    3: [["exp\xE9rience", "exp\xE9riance", "exp\xE8rience"], ["\xE9lectricit\xE9", "\xE9l\xE9ctricit\xE9", "\xE9lectricit\xE9e"], ["scientifique", "sientifique", "scientifik"], ["ing\xE9nieur", "ing\xE9nieurre", "inj\xE9nieur"], ["construction", "constrution", "construcsion"], ["m\xE9canique", "m\xE9canic", "m\xE9chanique"], ["d\xE9couverte", "d\xE9couv\xE8rte", "d\xE9courverte"], ["rapidement", "rapidemant", "rapiddement"], ["difficile", "dificile", "difficil"], ["laboratoire", "labauratoire", "laboratoir"], ["t\xE9l\xE9commande", "t\xE9l\xE9comande", "tell\xE9commande"], ["engrenage", "engrennage", "angrenage"]]
+  };
+  const HOMO = {
+    1: [
+      ["Mon fr\xE8re ___ un v\xE9lo rouge.", "a", ["a", "\xE0"]],
+      ["Je vais ___ la piscine.", "\xE0", ["a", "\xE0"]],
+      ["Elle ___ faim ce matin.", "a", ["a", "\xE0"]],
+      ["Nous partons ___ Paris.", "\xE0", ["a", "\xE0"]],
+      ["Tom ___ gagn\xE9 la course.", "a", ["a", "\xE0"]],
+      ["Il pense ___ ses vacances.", "\xE0", ["a", "\xE0"]],
+      ["Le chat ___ le chien jouent.", "et", ["et", "est"]],
+      ["Le ciel ___ tout bleu.", "est", ["et", "est"]],
+      ["Il ___ content de te voir.", "est", ["et", "est"]],
+      ["J\u2019aime les pommes ___ les poires.", "et", ["et", "est"]],
+      ["Ma s\u0153ur ___ malade.", "est", ["et", "est"]],
+      ["Le robot ___ tr\xE8s rapide.", "est", ["et", "est"]]
+    ],
+    2: [
+      ["Les enfants ___ dans la cour.", "sont", ["son", "sont"]],
+      ["Il range ___ cartable.", "son", ["son", "sont"]],
+      ["Mes amis ___ tr\xE8s gentils.", "sont", ["son", "sont"]],
+      ["Elle a perdu ___ crayon.", "son", ["son", "sont"]],
+      ["___ va au cin\xE9ma ce soir.", "On", ["On", "Ont"]],
+      ["Ils ___ un grand jardin.", "ont", ["on", "ont"]],
+      ["Les robots ___ gagn\xE9 le concours.", "ont", ["on", "ont"]],
+      ["Le soir, ___ regarde un film.", "on", ["on", "ont"]],
+      ["Mes parents ___ une voiture bleue.", "ont", ["on", "ont"]]
+    ],
+    3: [
+      ["Il a rang\xE9 ___ jouets dans sa chambre.", "ses", ["ces", "ses"]],
+      ["Regarde ___ beaux nuages !", "ces", ["ces", "ses"]],
+      ["Elle a oubli\xE9 ___ lunettes.", "ses", ["ces", "ses"]],
+      ["Tu veux du jus ___ de l\u2019eau ?", "ou", ["ou", "o\xF9"]],
+      ["___ as-tu mis tes chaussures ?", "O\xF9", ["Ou", "O\xF9"]],
+      ["La ville ___ j\u2019habite est petite.", "o\xF9", ["ou", "o\xF9"]],
+      ["Pomme ___ banane, choisis !", "ou", ["ou", "o\xF9"]],
+      ["Je ne connais pas ___ gar\xE7ons.", "ces", ["ces", "ses"]]
+    ]
+  };
+  const HTIP = { a: "\xAB a \xBB sans accent, c\u2019est le verbe avoir : on peut dire \xAB avait \xBB \xE0 la place.", et: "\xAB est \xBB c\u2019est le verbe \xEAtre : on peut dire \xAB \xE9tait \xBB. \xAB et \xBB veut dire \xAB et puis \xBB.", son: "\xAB sont \xBB c\u2019est le verbe \xEAtre : on peut dire \xAB \xE9taient \xBB. \xAB son \xBB veut dire \xAB le sien \xBB.", on: "\xAB ont \xBB c\u2019est le verbe avoir : on peut dire \xAB avaient \xBB. \xAB on \xBB peut se remplacer par \xAB il \xBB.", ces: "\xAB ses \xBB = les siens (\xE0 lui ou \xE0 elle). \xAB ces \xBB = on les montre (ces nuages-l\xE0).", ou: "\xAB o\xF9 \xBB avec accent parle d\u2019un lieu. \xAB ou \xBB sans accent veut dire \xAB ou bien \xBB." };
+  const HK = { "\xE0": "a", "est": "et", "sont": "son", "ont": "on", "ses": "ces", "o\xF9": "ou" };
+  const ADJ = [{ m: "petit", f: "petite", pre: 1 }, { m: "grand", f: "grande", pre: 1 }, { m: "joli", f: "jolie", pre: 1 }, { m: "noir", f: "noire" }, { m: "vert", f: "verte" }, { m: "bleu", f: "bleue" }];
+  const N1 = ["chat", "livre", "arbre", "crayon", "ballon", "sac", "camion", "robot"], N2 = [["ch\xE2teau", "ch\xE2teaux"], ["jeu", "jeux"], ["cheval", "chevaux"], ["journal", "journaux"], ["bateau", "bateaux"], ["animal", "animaux"], ["g\xE2teau", "g\xE2teaux"], ["cadeau", "cadeaux"]], N3 = ["fleur", "maison", "voiture", "table", "robe", "pomme", "porte", "fus\xE9e"];
+  const gp = (d, n, a, pre) => pre ? "".concat(d, " ").concat(a, " ").concat(n) : "".concat(d, " ").concat(n, " ").concat(a);
+  const PR = ["je", "tu", "il", "nous", "vous", "ils"];
+  const VB = {
+    1: { \u00EAtre: ["suis", "es", "est", "sommes", "\xEAtes", "sont"], avoir: ["ai", "as", "a", "avons", "avez", "ont"] },
+    2: { chanter: ["chante", "chantes", "chante", "chantons", "chantez", "chantent"], jouer: ["joue", "joues", "joue", "jouons", "jouez", "jouent"], manger: ["mange", "manges", "mange", "mangeons", "mangez", "mangent"], parler: ["parle", "parles", "parle", "parlons", "parlez", "parlent"], aimer: ["aime", "aimes", "aime", "aimons", "aimez", "aiment"] },
+    3: { aller: ["vais", "vas", "va", "allons", "allez", "vont"], faire: ["fais", "fais", "fait", "faisons", "faites", "font"], dire: ["dis", "dis", "dit", "disons", "dites", "disent"], venir: ["viens", "viens", "vient", "venons", "venez", "viennent"], prendre: ["prends", "prends", "prend", "prenons", "prenez", "prennent"], pouvoir: ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"] }
+  };
+  const el = (p, f) => p == "je" && /^[aeiouéèêh]/i.test(f) ? "j\u2019" + f : p + " " + f;
+  const PHR = ["Le|D chat|N noir|A dort|V sur|- le|D canap\xE9|N", "Mon|D petit|A fr\xE8re|N mange|V une|D pomme|N rouge|A", "La|D ma\xEEtresse|N lit|V une|D belle|A histoire|N", "Les|D oiseaux|N chantent|V dans|- le|D grand|A jardin|N", "Un|D robot|N gris|A ramasse|V les|D vis|N", "Ma|D s\u0153ur|N dessine|V un|D joli|A ch\xE2teau|N", "Le|D vent|N froid|A souffle|V fort|-", "Ces|D enfants|N construisent|V une|D fus\xE9e|N", "Notre|D voisin|N r\xE9pare|V sa|D vieille|A voiture|N", "Des|D nuages|N gris|A cachent|V le|D soleil|N"];
+  const NAT = { N: "nom", V: "verbe", A: "adjectif", D: "d\xE9terminant" };
+  const DICT = { 1: ["maison", "\xE9cole", "jardin", "chapeau", "lapin", "cheval", "bonjour", "mouton", "voiture", "soleil", "robot", "poisson"], 2: ["toujours", "beaucoup", "maintenant", "longtemps", "pourquoi", "ensemble", "souvent", "demain", "moteur", "machine", "bient\xF4t", "chez"], 3: ["les petits robots", "des chevaux", "elle est partie", "nous construisons", "ils ont gagn\xE9", "une jolie fus\xE9e", "mes amis sont l\xE0", "tu joues bien"] };
+  const SECT = [["lec", "Lecture", "#0f9d94"], ["cal", "Calcul", "#1d4fa8"], ["pb", "Probl\xE8mes", "#e0a100"], ["fr", "Fran\xE7ais", "#ff6b4a"]];
+  const SK = [
+    { id: "flash", s: "lec", n: "Lecture flash", h: "Lire un mot d\u2019un coup d\u2019\u0153il", g: genFlash2 },
+    { id: "lect", s: "lec", n: "Lecture chrono", h: "Lire une histoire \xE0 voix haute", g: null, len: 1 },
+    { id: "pose", s: "cal", n: "Calcul pos\xE9", h: "Colonne par colonne, avec les retenues", g: genPose2, len: 3 },
+    { id: "tab", s: "cal", n: "Tables de multiplication", h: "Les conna\xEEtre par c\u0153ur", g: genTab2 },
+    { id: "add", s: "cal", n: "Additions en ligne", h: "Calcul mental", g: genAdd2 },
+    { id: "sub", s: "cal", n: "Soustractions en ligne", h: "Calcul mental", g: genSub2 },
+    { id: "comp", s: "cal", n: "Compl\xE9ments", h: "Faire 10, 100, 1 000", g: genComp2 },
+    { id: "cmp", s: "cal", n: "Comparer les nombres", h: "Plus grand, plus petit", g: genCmp2 },
+    { id: "meth", s: "pb", n: "R\xE9soudre pas \xE0 pas", h: "La m\xE9thode en 4 \xE9tapes", g: genMeth2, len: 3 },
+    { id: "prob", s: "pb", n: "Probl\xE8mes rapides", h: "Lire et calculer", g: genProb2 },
+    { id: "orth", s: "fr", n: "Orthographe", h: "Le mot bien \xE9crit", g: genOrth2 },
+    { id: "dict", s: "fr", n: "Dict\xE9e de mots", h: "J\u2019\xE9coute et j\u2019\xE9cris", g: genDict2, tts: 1 },
+    { id: "homo", s: "fr", n: "Mots qui se ressemblent", h: "a/\xE0, et/est, son/sont\u2026", g: genHomo2 },
+    { id: "plur", s: "fr", n: "Le pluriel", h: "Les petits robots", g: genPlur2 },
+    { id: "conj", s: "fr", n: "Conjugaison", h: "Le pr\xE9sent", g: genConj2 },
+    { id: "nat", s: "fr", n: "Nature des mots", h: "Nom, verbe, adjectif\u2026", g: genNat2 }
+  ];
+  const SKM = {};
+  SK.forEach((s) => {
+    SKM[s.id] = s;
+  });
+  const LV = ["", "CE2", "fin CE2", "CM1"];
+  const ROBO = [{ at: 0, n: "les chenilles" }, { at: 8, n: "le corps" }, { at: 20, n: "les bras" }, { at: 35, n: "la t\xEAte" }, { at: 55, n: "les yeux lumineux" }, { at: 80, n: "l\u2019antenne" }, { at: 110, n: "l\u2019\xE9cran" }, { at: 150, n: "la pince" }, { at: 200, n: "les r\xE9acteurs" }, { at: 270, n: "la peinture dor\xE9e" }];
+  const KEY = "mission-savoirs-v1";
+  const blank = () => ({ stars: 0, name: "", auto: false, syl: true, n: 0, skills: {}, log: [], wpm: [] });
+  let S = blank();
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY));
+    if (v && v.skills) S = { ...blank(), ...v };
+  } catch (e) {
+  }
+  let docRef = null, chain = Promise.resolve();
+  const saveLocal = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {
+    }
+  };
+  const sk = (id) => S.skills[id] || (S.skills[id] = { l: 1, ok: 0, tot: 0, runs: 0 });
+  let tts = null, view = "home", run = null, confirmReset = false, last = null, msgPar = "", flashT = 0;
+  tts = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  const hasT = (s) => !s.tts || tts;
+  const avail = () => SK.filter(hasT);
+  const rate = (id) => {
+    const s = S.skills[id];
+    return s && s.tot ? s.ok / s.tot : 0.5;
+  };
+  const autoSay = () => {
+    if (S.auto && run) {
+      const q = run.qs[run.i];
+      if (!q.noListen) say2(q.say);
+    }
+  };
+  const padHTML = () => '<div class="screen" aria-live="polite">'.concat(esc(run.entry) || "&nbsp;", '</div><div class="pad">').concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => '<button data-k="'.concat(n, '">').concat(n, "</button>")).join(""), '<button data-k="del" aria-label="Effacer">\u232B</button><button data-k="0">0</button><button data-k="ok" class="v">OK</button></div>');
+  const listenB = (t = "\xC9couter") => '<button class="listen" id="listen">'.concat(SPK).concat(t, "</button>");
+  const strip = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  document.addEventListener("click", (e) => {
+    var _a;
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.dataset.go) return start2(t.dataset.go);
+    if (t.dataset.c != null) return answer2(t.dataset.c);
+    if (t.dataset.d != null) return poseKey2(+t.dataset.d);
+    if (t.dataset.k) {
+      const k = t.dataset.k;
+      if (k == "ok") return answer2(run.entry);
+      if (k == "del") run.entry = run.entry.slice(0, -1);
+      else if (run.entry.length < 7) run.entry += k;
+      const sc = $(".screen");
+      if (sc) sc.textContent = run.entry || "\xA0";
+      return;
+    }
+    const id = t.id, q = run && run.qs[run.i];
+    if (id == "listen" && q) say2(q.type == "steps" ? q.text + " " + (q.st[q.k] ? q.st[q.k].p.replace(/^\d+\. /, "") : "") : q.say);
+    else if (id == "next") next2();
+    else if (id == "stepnext") stepAdvance2(q);
+    else if (id == "flashgo") {
+      q.ph = "show";
+      if ((_a = run.fb) == null ? void 0 : _a.retry) run.fb = { ...run.fb };
+      draw2();
+    } else if (id == "rgo") {
+      q.ph = "reading";
+      q.t0 = Date.now();
+      draw2();
+    } else if (id == "rend") {
+      const T = TEXTS.find((x) => x.id == q.tid), secs = (Date.now() - q.t0) / 1e3, n = words(T.x), w = Math.round(n * 60 / secs);
+      if (w > 260) {
+        q.ph = "ready";
+        run.fb = { retry: 1, msg: "Tu as appuy\xE9 tr\xE8s vite\u2026", tip: "As-tu bien lu tous les mots \xE0 voix haute ? On recommence tranquillement." };
+        draw2();
+        return;
+      }
+      const best = Math.max(0, ...(S.wpm || []).map((x) => x.w));
+      S.wpm = [...S.wpm || [], { d: today(), w, id: T.id }].slice(-60);
+      q.ph = "done";
+      win2(true);
+      run.fb = { good: 1, msg: "".concat(w, " mots par minute !"), extra: best && w > best ? "C\u2019est ton record ! Tu lis de plus en plus vite." : "Tu as lu ".concat(n, " mots en ").concat(Math.round(secs), " secondes."), tip: "Maintenant, deux questions sur l\u2019histoire." };
+      draw2();
+    } else if (id == "model" && q) {
+      const T = TEXTS.find((x) => x.id == q.tid);
+      say2(T.t + ". " + plain(T.x));
+    } else if (id == "quit") {
+      clearTimeout(flashT);
+      run = null;
+      view = "home";
+      draw2();
+    } else if (id == "again") start2(last.id);
+    else if (id == "home") {
+      view = "home";
+      draw2();
+    } else if (id == "reset") {
+      confirmReset = true;
+      draw2();
+    } else if (id == "resetN") {
+      confirmReset = false;
+      draw2();
+    } else if (id == "resetY") {
+      S = { ...blank(), n: (S.n || 0) + 1 };
+      confirmReset = false;
+      save2();
+      draw2();
+    } else if (id == "copy") {
+      const c = { ...S, log: S.log.slice(-100) };
+      const code = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(c))));
+      const ta = $("#code");
+      ta.value = code;
+      ta.focus();
+      ta.setSelectionRange(0, code.length);
+      let cp = false;
+      try {
+        cp = document.execCommand("copy");
+      } catch (err) {
+      }
+      (cp ? Promise.resolve() : navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => {
+        msgPar = "Code copi\xE9. Collez-le sur l\u2019autre appareil.";
+        draw2();
+        $("#code").value = code;
+      }, () => {
+        msgPar = "Le code est dans la case : s\xE9lectionnez-le et copiez-le.";
+        draw2();
+        $("#code").value = code;
+      });
+    } else if (id == "load") {
+      try {
+        const v = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($("#code").value.trim()), (c) => c.charCodeAt(0))));
+        if (!v || !v.skills) throw 0;
+        S = { ...blank(), ...v, n: Math.max(v.n || 0, S.n || 0) + 1 };
+        save2();
+        msgPar = "Sauvegarde charg\xE9e : ".concat(S.stars, " \xE9toiles.");
+      } catch (err) {
+        msgPar = "Ce code ne fonctionne pas. V\xE9rifiez qu\u2019il est complet.";
+      }
+      draw2();
+    }
+  });
+  document.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (e.target.id == "dform") answer2($("#dict").value);
+  });
+  document.addEventListener("input", (e) => {
+    if (e.target.id == "dict") run.entry = e.target.value;
+  });
+  document.addEventListener("change", (e) => {
+    const id = e.target.id;
+    if (id == "name") {
+      S.name = e.target.value.trim().slice(0, 20);
+      save2();
+      draw2();
+    }
+    if (id == "auto") {
+      S.auto = e.target.checked;
+      save2();
+    }
+    if (id == "syl") {
+      S.syl = e.target.checked;
+      save2();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    var _a, _b, _c;
+    if (view != "play" || !run || e.target.tagName == "INPUT" || e.target.tagName == "TEXTAREA") return;
+    const q = run.qs[run.i];
+    if (e.key == "Enter" && ((_a = document.activeElement) == null ? void 0 : _a.tagName) == "BUTTON") return;
+    if (run.fb && !run.fb.retry && !run.fb.step && e.key == "Enter") {
+      e.preventDefault();
+      return next2();
+    }
+    if (q.type == "pose" && /^\d$/.test(e.key)) return poseKey2(+e.key);
+    const isNum = q.type == "num" || q.type == "steps" && ((_b = q.st[q.k]) == null ? void 0 : _b.type) == "num" && !((_c = run.fb) == null ? void 0 : _c.step);
+    if (!isNum) return;
+    if (/^\d$/.test(e.key) && run.entry.length < 7) run.entry += e.key;
+    else if (e.key == "Backspace") run.entry = run.entry.slice(0, -1);
+    else if (e.key == "Enter") {
+      e.preventDefault();
+      return answer2(run.entry);
+    } else return;
+    const sc = $(".screen");
+    if (sc) sc.textContent = run.entry || "\xA0";
+  });
+  draw2();
+}
+</script>
+</body>
+</html>
